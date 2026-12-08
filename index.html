@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аналоговые и цифровые видеокамеры, IP-камеры</title>
+
+  <!-- Локальные стили темы Ribbon -->
+  <link rel="stylesheet" href="shower/themes/ribbon/styles/index.css">
+
+  <style>
+    .shower {
+      --slide-ratio: calc(16 / 9);
+    }
+
+    .slide {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(127, 179, 255, 0.35) 0 22%, transparent 23%),
+        radial-gradient(circle at 15% 80%, rgba(255, 127, 180, 0.30) 0 18%, transparent 19%),
+        linear-gradient(135deg, rgba(22, 33, 62, 0.94), rgba(15, 52, 96, 0.94)),
+        url('https://www.transparenttextures.com/patterns/cubes.png');
+      background-size: auto, auto, auto, 220px 220px;
+      color: #fff;
+    }
+
+    .slide h2 {
+      color: #fff;
+    }
+
+    .slide p,
+    .slide li {
+      color: #d6e2ff;
+    }
+
+    .slide::after {
+      content: "Морозов И.А. ИУ3-31М 2026 г." !important;
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      width: auto !important;
+      height: 32px !important;
+      line-height: 32px !important;
+      box-sizing: border-box !important;
+      padding: 0 60px !important;
+      margin: 0 !important;
+      font-size: 12px !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      text-align: right !important;
+      background: rgba(10, 20, 40, 0.92) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .slide-images {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .slide-image-box {
+      text-align: center;
+      flex: 1;
+    }
+
+    .slide-image-box img {
+      max-width: 100%;
+      max-height: 380px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      object-fit: contain;
+    }
+
+    .slide-image-box .caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      font-style: italic;
+    }
+
+    .slide.fancy .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.55;
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide.fancy .s1 {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(45deg, #7fb3ff, #3a6ff0);
+      top: -60px;
+      right: -40px;
+    }
+
+    .slide.fancy .s2 {
+      width: 130px;
+      height: 130px;
+      background: linear-gradient(45deg, #ff7fb4, #ff3a7a);
+      bottom: 110px;
+      left: -45px;
+      animation-delay: 1.5s;
+    }
+
+    .slide.fancy .s3 {
+      width: 85px;
+      height: 85px;
+      background: linear-gradient(45deg, #7fffd4, #24c99b);
+      top: 45%;
+      right: 12%;
+      border-radius: 18px;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(8deg);
+      }
+    }
+
+    .slide.fancy h2,
+    .slide.fancy p,
+    .slide.fancy ul,
+    .slide.fancy table {
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide.fancy .table-center {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .slide.fancy .table-center table {
+      width: 85%;
+      margin: 0 auto;
+    }
+
+    .slide table {
+      border-collapse: collapse;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .slide table th {
+      background: rgba(230, 235, 245, 1);
+      color: #222;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid #ccc;
+    }
+
+    .slide table td {
+      color: #222;
+      padding: 7px 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .slide table tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .media-wrap {
+      display: flex;
+      gap: 24px;
+      margin-top: 6px;
+    }
+
+    .media-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .media-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #222;
+      font-weight: 600;
+    }
+
+    .media-card video,
+    .media-card audio {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    .media-card video {
+      max-height: 220px;
+      background: #000;
+    }
+
+    table {
+      width: fit-content;
+      /* подстраивается под контент */
+      max-width: 100%;
+      /* не даёт таблице растянуть родителя */
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 8px 12px;
+      overflow-wrap: break-word;
+      /* переносит длинные слова и ссылки */
+    }
+  </style>
+</head>
+
+<body class="shower list">
+
+  <header class="caption">
+    <h1>Аналоговые и цифровые видеокамеры, IP-камеры</h1>
+    <p>Морозов Илья, ИУ3-31М</p>
+  </header>
+
+  <section class="slide">
+    <div class="tables-flex">
+      <div>
+        <h2>Аналоговые и цифровые видеокамеры, IP-камеры</h2>
+        <p class="author">Морозов Илья · ИУ3-31М</p>
+      </div>
+      <figure class="image-container">
+        <img src="sony.jpg" class="fit-width">
+      </figure>
+    </div>
+    <style>
+      .fit-width {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    </style>
+  </section>
+
+  <section class="slide">
+    <h2>Содержание</h2>
+    <ul>
+      <li>Исторические этапы развития видеосъёмки</li>
+      <li>Устройство видеокамеры</li>
+      <li>Аналоговые видеокамеры</li>
+      <li>Цифровые видеокамеры</li>
+      <li>IP-видеокамеры</li>
+      <li>Передача видео по сети</li>
+      <li>Обработка видео на компьютере</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>История развития видеосъёмки</h2>
+    <table class="small">
+      <tr>
+        <th>Год</th>
+        <th>Событие</th>
+      </tr>
+      <tr>
+        <td>1891</td>
+        <td>Кинетограф (Кеннеди, Диксон, Эдисон)</td>
+      </tr>
+      <tr>
+        <td>1925</td>
+        <td>Джон Логи Бэрд — первая видеокамера</td>
+      </tr>
+      <tr>
+        <td>1950</td>
+        <td>Ampex — первый видеомагнитофон</td>
+      </tr>
+      <tr>
+        <td>1980</td>
+        <td>Sony Betamovie — камера + кассетный рекордер</td>
+      </tr>
+      <tr>
+        <td>1990</td>
+        <td>DVR-устройства, переход к цифре</td>
+      </tr>
+      <tr>
+        <td>2000-е</td>
+        <td>IP-камеры, передача по сети</td>
+      </tr>
+      <tr>
+        <td>2010-е</td>
+        <td>Потоковые сервисы и облачное хранение</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="slide">
+    <h2>Объём рынка</h2>
+    <div class="tables-flex1">
+      <table>
+        <tr>
+          <th>Игрок</th>
+          <th>Выручка</th>
+        </tr>
+        <tr>
+          <td>Hikvision</td>
+          <td>~$13 млрд</td>
+        </tr>
+        <tr>
+          <td>Dahua Technology</td>
+          <td>~$4,6 млрд</td>
+        </tr>
+        <tr>
+          <td>Axis Communications</td>
+          <td>~$2,1 млрд</td>
+        </tr>
+        <tr>
+          <td>НПП «Трассир»</td>
+          <td>2,1 млрд руб.</td>
+        </tr>
+        <tr>
+          <td>RVi Group</td>
+          <td>~$2,2–2,7 млрд руб.</td>
+        </tr>
+        <tr>
+          <td>Sony</td>
+          <td>~$79–83 млрд</td>
+        </tr>
+      </table>
+
+      <table>
+        <tr>
+          <th>Сегмент</th>
+          <th>Объём</th>
+        </tr>
+        <tr>
+          <td>Мир: видеонаблюдение</td>
+          <td>~$58 млрд</td>
+        </tr>
+        <tr>
+          <td>Россия: видеонаблюдение</td>
+          <td>67,6 млрд руб.</td>
+        </tr>
+        <tr>
+          <td>Мир: ИИ-видеонаблюдение</td>
+          <td>~$6,3 млрд</td>
+        </tr>
+        <tr>
+          <td>Россия: ПО видеоаналитики</td>
+          <td>9,4 млрд руб.</td>
+        </tr>
+      </table>
+    </div>
+
+    <style>
+      .tables-flex1 {
+        display: flex;
+        gap: 160px;
+        align-items: flex-start;
+      }
+
+      .tables-flex table {
+        flex: 1;
+        border-collapse: collapse;
+      }
+    </style>
+
+
+
+  </section>
+
+  <section class="slide with-image">
+    <div class="tables-flex">
+      <div class="content">
+        <h2>Устройство видеокамеры</h2>
+        <ul>
+          <li><strong>Объектив</strong> — собирает свет, строит изображение на матрице</li>
+          <li><strong>Диафрагма</strong> — регулирует количество света</li>
+          <li><strong>Матрица</strong> — преобразует свет в электрический сигнал</li>
+          <li><strong>Процессор</strong> — обрабатывает и сжимает видео</li>
+          <li><strong>Носитель</strong> — хранит записанный материал</li>
+        </ul>
+      </div>
+      <div class="image-container">
+        <img src="device-scheme.jpg" class="fit-width">
+      </div>
+    </div>
+    <style>
+      .tables-flex {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .tables-flex table {
+        flex: 1;
+        border-collapse: collapse;
+      }
+
+      .fit-width {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      ul {
+        font-size: 14px;
+      }
+    </style>
+  </section>
+
+  <section class="slide with-image">
+    <div class="tables-flex">
+      <div class="content">
+        <h2>Фоточувствительная матрица</h2>
+        <p>Сенсор превращает свет в электрические сигналы. Каждый пиксель измеряет яркость, цветные фильтры R, G, B
+          задают цвет.</p>
+        <ul>
+          <li>CCD и CMOS — два основных типа матриц</li>
+          <li>Размер матрицы влияет на качество при слабом свете</li>
+          <li>Разрешение — число пикселей на матрице</li>
+        </ul>
+        <p class="note">Мозаика R-G-B: зелёных ячеек больше, так как глаз наиболее чувствителен к зелёному.</p>
+      </div>
+      <div class="image-container">
+        <img src="sensor.jpg" alt="Фоточувствительная матрица"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-placeholder" style="display:none;">Сюда вставьте изображение<br><b>sensor.jpg</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Аналоговые -->
+  <section class="slide">
+    <h2>Аналоговые видеокамеры</h2>
+    <div class="tables-flex1">
+      <table class="small">
+        <tr>
+          <th>Назначение</th>
+          <td>Видеонаблюдение, промышленные датчики, спецтехника</td>
+        </tr>
+        <tr>
+          <th>Формат передачи</th>
+          <td>Коаксиальный кабель</td>
+        </tr>
+        <tr>
+          <th>Детализация</th>
+          <td>2–5 Мп</td>
+        </tr>
+        <tr>
+          <th>Плюсы</th>
+          <td>Простота, невысокая стоимость</td>
+        </tr>
+        <tr>
+          <th>Минусы</th>
+          <td>Низкое разрешение, помехи при слабом свете</td>
+        </tr>
+      </table>
+      <div class="image-container">
+        <img src="analog.jpg" class="fit-width">
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Цифровые -->
+  <section class="slide">
+    <h2>Цифровые видеокамеры</h2>
+    <div class="tables-flex1">
+      <table class="small">
+        <tr>
+          <th>Назначение</th>
+          <td>Видеонаблюдение, ТВ, кино, ВКС</td>
+        </tr>
+        <tr>
+          <th>Формат передачи</th>
+          <td>Битовый поток</td>
+        </tr>
+        <tr>
+          <th>Детализация</th>
+          <td>До 8 Мп</td>
+        </tr>
+        <tr>
+          <th>Плюсы</th>
+          <td>Высокая детализация изображения</td>
+        </tr>
+        <tr>
+          <th>Минусы</th>
+          <td>Высокая стоимость, большой объём данных</td>
+        </tr>
+      </table>
+      <div class="image-container">
+        <img src="disc.jpg" class="fit-width">
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. IP-камеры -->
+  <section class="slide">
+    <h2>IP-камеры</h2>
+    <div class="tables-flex">
+      <table class="small">
+        <tr>
+          <th>Назначение</th>
+          <td>Видеонаблюдение, передача видео по Интернету</td>
+        </tr>
+        <tr>
+          <th>Формат передачи</th>
+          <td>Ethernet-сети</td>
+        </tr>
+        <tr>
+          <th>Детализация</th>
+          <td>До 8 Мп</td>
+        </tr>
+        <tr>
+          <th>Плюсы</th>
+          <td>PoE, гибкое масштабирование</td>
+        </tr>
+        <tr>
+          <th>Минусы</th>
+          <td>Ограничение длины витой пары, сложность настройки, риски кибербезопасности</td>
+        </tr>
+      </table>
+      <div class="image-container">
+        <!-- Картинка интерфейса VLC -->
+        <img src="ip.jpg" class="fit-width">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Передача видеопотока по сети</h2>
+    <table class="small">
+      <tr>
+        <th></th>
+        <th>RTP</th>
+        <th>QUIC</th>
+      </tr>
+      <tr>
+        <td>Гарантированная доставка</td>
+        <td>Нет</td>
+        <td>Да</td>
+      </tr>
+      <tr>
+        <td>Задержка</td>
+        <td>100–500 мс</td>
+        <td>До 3 с</td>
+      </tr>
+      <tr>
+        <td>Шифрование</td>
+        <td>Нет</td>
+        <td>TLS 1.3</td>
+      </tr>
+      <tr>
+        <td>Установка соединения</td>
+        <td>Медленная</td>
+        <td>Быстрая</td>
+      </tr>
+      <tr>
+        <td>Управление</td>
+        <td>Нативные команды (PAUSE, PLAY)</td>
+        <td>Поверх HTTP</td>
+      </tr>
+      <tr>
+        <td>Назначение</td>
+        <td>Закрытые системы</td>
+        <td>Доставка видео через Интернет</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="slide with-image">
+    <div class="tables-flex">
+      <div class="content">
+        <h2>Обработка видео на ПК</h2>
+
+        <ul>
+          <li><strong>VLC Media Player</strong> — воспроизведение и стриминг</li>
+          <li><strong>Adobe Premiere Pro</strong> — профессиональный монтаж</li>
+          <li><strong>DaVinci Resolve</strong> — монтаж и цветокоррекция</li>
+        </ul>
+      </div>
+      <div class="image-container">
+        <img src="vlc.jpg" class="fit-width">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Тенденции в развитии видеосистем</h2>
+    <table class="small">
+      <tr>
+        <th>Компании</th>
+        <th>Направление развития</th>
+      </tr>
+      <tr>
+        <td>Hikvision</td>
+        <td>Мультимодальные ИИ-модели для промышленности и логистики</td>
+      </tr>
+      <tr>
+        <td>ARRI / RED / Sony / Canon</td>
+        <td>Крупноформатные сенсоры, динамический диапазон, модульные киносистемы, ИИ-автофокус</td>
+      </tr>
+      <tr>
+        <td>TRASSIR / BEWARD / RVi</td>
+        <td>Собственная видеоаналитика, VMS</td>
+      </tr>
+      <tr>
+        <td>Axis Communications</td>
+        <td>Корпоративный IP-сегмент и кибербезопасность</td>
+      </tr>
+      <tr>
+        <td>Dahua Technology</td>
+        <td>Edge-аналитика, AIoT, умные отраслевые решения</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="slide">
+    <h2>Спасибо за внимание!</h2>
+    <p>Морозов Илья · ИУ3-31М</p>
+  </section>
+
+  <div class="progress"></div>
+
+  <script src="shower/index.js"></script>
+</body>
+
+</html>
